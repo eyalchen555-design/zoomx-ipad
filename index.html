@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>ZoomX for iPad</title>
+<meta name="description" content="ZoomX for iPad: mark up a screenshot, a photo, a PDF or a whiteboard and send it on. Developed by Eyal Chen.">
+<meta name="theme-color" content="#6D4DFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZoomX">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<input id="file" type="file" accept="image/*" hidden>
+<input id="camera" type="file" accept="image/*" capture="environment" hidden>
+<input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden>
+
+<main id="start" class="screen">
+  <div class="start-card">
+    <img class="logo" src="icons/logo.png" alt="ZoomX" width="128" height="128">
+    <h1>ZoomX <span id="forIpad" class="for-ipad"></span></h1>
+    <p id="tagline" class="tagline"></p>
+    <button id="openBtn" class="primary big"></button>
+    <div class="start-more"><button id="cameraBtn" class="pill"></button><button id="pdfBtn" class="pill"></button></div>
+    <div class="start-more"><button id="whiteBtn" class="pill board-pill"></button><button id="blackBtn" class="pill board-pill dark"></button></div>
+    <p id="hint" class="hint"></p>
+    <p id="install" class="hint install" hidden></p>
+    <button id="startKeys" class="link keys-tip"></button>
+    <button id="aboutBtn" class="link"></button>
+    <p id="credit" class="credit"></p>
+  </div>
+</main>
+
+<section id="editor" class="screen" hidden>
+  <header class="topbar">
+    <button id="backBtn" class="icon-btn"></button>
+    <div class="spacer"></div>
+    <button id="undoBtn" class="icon-btn"></button>
+    <button id="redoBtn" class="icon-btn"></button>
+    <button id="clearBtn" class="icon-btn"></button>
+    <button id="keysBtn" class="icon-btn wide-only"></button>
+    <button id="hideBtn" class="icon-btn"></button>
+    <button id="sendBtn" class="send-btn"></button>
+  </header>
+  <div id="stage" class="stage"><canvas id="view"></canvas>
+    <button id="showBars" class="show-bars" hidden></button>
+    <div id="pageBar" class="page-bar" hidden><button id="prevPage" class="icon-btn"></button><span id="pageNum"></span><button id="nextPage" class="icon-btn"></button></div></div>
+  <div id="selActions" class="sel-actions" hidden></div>
+  <footer class="toolbar">
+    <div id="tools" class="tools"></div>
+    <div id="colors" class="colors"></div>
+    <div class="row">
+      <span id="widthLabel" class="label"></span>
+      <input id="width" type="range" min="2" max="40" step="1" value="6">
+      <span id="widthDot" class="width-dot"></span>
+      <button id="penOnly" class="chip"></button>
+    </div>
+  </footer>
+</section>
+
+<div id="sheet" class="sheet-back" hidden><div class="sheet" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

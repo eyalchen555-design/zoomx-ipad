@@ -1,0 +1,17 @@
+{
+  "name": "ZoomX for iPad",
+  "short_name": "ZoomX",
+  "description": "Mark up a screenshot, a photo, a PDF or a whiteboard and send it on. Developed by Eyal Chen.",
+  "id": "zoomx-ipad",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2F3F8",
+  "theme_color": "#6D4DFF",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
