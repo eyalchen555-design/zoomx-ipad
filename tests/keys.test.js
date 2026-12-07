@@ -51,3 +51,9 @@ test('every sheet row and tool has a text', () => {
   }
   for (const tool of Object.keys(TOOL_HINTS)) assert.ok(t[tool], tool);
 });
+test('+ and - make the selected shape bigger or smaller', () => {
+  assert.deepEqual(k('Equal'), { type: 'scale', k: 1.2 });
+  assert.deepEqual(k('Equal', { shiftKey: true }), { type: 'scale', k: 1.2 });
+  assert.equal(k('Minus').type, 'scale');
+  assert.ok(k('Minus').k < 1);
+});

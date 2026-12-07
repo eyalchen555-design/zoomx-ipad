@@ -13,7 +13,7 @@ import { icon } from './icons.js';
 import { t, isHebrew } from './i18n.js';
 import { keyAction, TOOL_HINTS, SHEET } from './keys.js';
 
-export const VERSION = '1.0';
+export const VERSION = '1.1';
 const $ = (id) => document.getElementById(id);
 const TOOLS = ['select', 'pen', 'highlight', 'line', 'arrow', 'doubleArrow', 'rect', 'rotRect', 'ellipse', 'step', 'text', 'blur', 'eraser'];
 
@@ -371,11 +371,14 @@ function buildToolbar() {
   $('sendBtn').onclick = send;
   $('selActions').innerHTML =
     `<button data-act="edit" style="background:var(--sky)">${icon('edit', 20)}<span>${t.edit}</span></button>` +
+    `<button data-act="smaller" class="round" style="background:var(--soft)" title="${t.smaller} (-)" aria-label="${t.smaller}">${icon('minus', 22)}</button>` +
+    `<button data-act="bigger" class="round" style="background:var(--soft)" title="${t.bigger} (+)" aria-label="${t.bigger}">${icon('plus', 22)}</button>` +
     `<button data-act="copy" style="background:var(--violet)">${icon('copy', 20)}<span>${t.copy}</span></button>` +
     `<button data-act="delete" style="background:var(--danger)">${icon('clear', 20)}<span>${t.delete}</span></button>`;
   $('selActions').onclick = (e) => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     if (b.dataset.act === 'edit') { if (state.ctl.selected?.kind === 'text') askText(null, state.ctl.selected); return; }
+    if (b.dataset.act === 'bigger' || b.dataset.act === 'smaller') return scaleSelected(b.dataset.act === 'bigger' ? 1.2 : 1 / 1.2);
     if (b.dataset.act === 'copy') state.ctl.copySelected(); else state.ctl.deleteSelected();
     refreshUi(); invalidate();
   };
@@ -385,6 +388,12 @@ function selectTool(k) {
   state.tool = k;
   if (k !== 'select') state.ctl?.deselect();
   applyStyle(); refreshUi(); invalidate();
+}
+/** The selected shape a step bigger or smaller (the + and - buttons and keys). */
+function scaleSelected(k) {
+  if (state.tool !== 'select' || !state.ctl?.selected) return;
+  state.ctl.scaleSelected(k);
+  refreshUi(); invalidate();
 }
 function setPenOnly(on) { state.penOnly = on; refreshUi(); }
 /** A color button or key: the pen in that color (or the highlighter, with Shift), as on the PC. */
@@ -432,6 +441,7 @@ function refreshUi() {
   }
   $('selActions').hidden = !(state.tool === 'select' && state.ctl?.selected);
   $('selActions').querySelector('[data-act="edit"]').hidden = state.ctl?.selected?.kind !== 'text';
+  for (const act of ['bigger', 'smaller']) $('selActions').querySelector(`[data-act="${act}"]`).hidden = !state.ctl?.canScaleSelected;
 }
 
 function positionSelectionActions() {
@@ -453,7 +463,7 @@ window.addEventListener('keydown', (e) => {
   // On the start page only opening something and the shortcuts sheet work.
   if (!editing && !['board', 'open', 'keys'].includes(a.type)) return;
   e.preventDefault();
-  if (e.repeat && !['width', 'undo', 'redo'].includes(a.type)) return;
+  if (e.repeat && !['width', 'undo', 'redo', 'scale'].includes(a.type)) return;
   switch (a.type) {
     case 'tool': selectTool(a.tool); break;
     case 'color': pickColor(a.index, a.marker); break;
@@ -461,6 +471,7 @@ window.addEventListener('keydown', (e) => {
     case 'undo': if (state.doc.undo()) afterHistory(); break;
     case 'redo': if (state.doc.redo()) afterHistory(); break;
     case 'clear': state.doc.clear(); afterHistory(); break;
+    case 'scale': scaleSelected(a.k); break;
     case 'delete': if (state.ctl.selected) { state.ctl.deleteSelected(); refreshUi(); invalidate(); } break;
     case 'escape':
       if (state.ctl.pendingSide) { state.ctl.cancelPending(); refreshUi(); invalidate(); }

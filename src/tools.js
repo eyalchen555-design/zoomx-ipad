@@ -1,7 +1,7 @@
 // Turns pointer events (in picture coordinates) into shapes. Same rules as ZoomX Android (ToolController.kt).
 import { PALETTE, DEFAULT_WIDTH, shape, translated } from './model.js';
 import { hits, inBounds, scaledWidth } from './geometry.js';
-import { grips, resizeFrame, resized, rotated, rotation, withEndpoint, keepsProportions, depthAt, GRIP_TOUCH } from './edit.js';
+import { grips, resizeFrame, resized, rotated, rotation, withEndpoint, keepsProportions, depthAt, scaled, GRIP_TOUCH } from './edit.js';
 
 const MIN_STEP = 1.5, MIN_SIZE = 3, COPY_OFFSET = 40, SELECT_RADIUS = 16, MIN_GRIP_SIZE = 8;
 
@@ -139,6 +139,15 @@ export class ToolController {
     const d = scaledWidth(COPY_OFFSET, this.imageWidth), copy = translated(this.selected, d, d);
     this.doc.add(copy); this.selected = copy;
   }
+  /** The selected shape bigger (k > 1) or smaller, as one undo step; false when it cannot change. */
+  scaleSelected(k) {
+    const s = this.selected, next = s && scaled(s, k, this.imageWidth, scaledWidth(MIN_GRIP_SIZE, this.imageWidth));
+    if (!next) return false;
+    this.doc.replace(s, next); this.selected = next;
+    return true;
+  }
+  /** True when the selected shape has a box to grow or shrink (not a line or an arrow). */
+  get canScaleSelected() { return !!this.selected && !['line', 'arrow', 'doubleArrow'].includes(this.selected.kind); }
   deleteSelected() { if (this.selected) { this.doc.remove([this.selected]); this.selected = null; } }
   deselect() { this.selected = null; }
   /** Selects a shape just added (a signature), to show its grips. */

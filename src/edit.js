@@ -4,6 +4,8 @@ import { isRtl } from './model.js';
 
 /** The dashed frame stands this far (CSS px) outside the shape; the turn grip this far above it; a touch this near takes a grip. */
 export const PAD = 10, ROTATE = 34, GRIP_TOUCH = 24;
+/** A small shape (a step number, a short text) gets a frame at least this big (CSS px), so its grips stand clear of it. */
+export const MIN_SHOWN = 72;
 const EPS = 0.5, SNAP = (4 * Math.PI) / 180;
 
 /** A box of size w×h centered on c and turned by angle (radians) about it, in picture pixels. */
@@ -60,9 +62,19 @@ export function grips(s, imageW, dp) {
   const f = frame(s, imageW);
   if (!f) return { frame: null, shown: null, corners: [], rotate: null, ends: endpoints(s) ?? [] };
   const flat = ['text', 'step', 'highlight', 'blur', 'signature'].includes(s.kind);
-  const shown = f.expanded(PAD * dp + (flat ? 0 : scaledWidth(s.style.width, imageW) / 2));
+  const pad = f.expanded(PAD * dp + (flat ? 0 : scaledWidth(s.style.width, imageW) / 2)), least = MIN_SHOWN * dp;
+  const shown = new Frame(pad.c, Math.max(pad.w, least), Math.max(pad.h, least), pad.angle);
   const rotate = canRotate(s) ? shown.toWorld(0, -shown.h / 2 - ROTATE * dp) : null;
   return { frame: f, shown, corners: shown.corners(), rotate, ends: [] };
+}
+
+/** The shape k times bigger (k < 1: smaller) about its middle, or null when it cannot change (a line, or already as small as
+ * it gets: a step number never draws smaller than its smallest circle). */
+export function scaled(s, k, imageW = 1080, min = 1) {
+  const f = frame(s, imageW);
+  if (!f || (k < 1 && Math.max(f.w, f.h) * k < min)) return null;
+  const next = resized(s, f, new Frame(f.c, f.w * k, f.h * k, f.angle)), g = frame(next, imageW);
+  return Math.abs(g.w - f.w) < EPS && Math.abs(g.h - f.h) < EPS ? null : next;
 }
 
 /** The frame after corner i (0 top-left, 1 top-right, 2 bottom-right, 3 bottom-left) is dragged to p. */

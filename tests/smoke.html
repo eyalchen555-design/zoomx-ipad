@@ -175,6 +175,26 @@ async function ipadSmoke() {
   $('#leaveOk').click(); await wait(100);
   console.log('SMOKE blackboard', shapes().length, document.querySelector('.color.on')?.dataset.i);
   console.log('SMOKE toolbar', JSON.stringify($('.toolbar').getBoundingClientRect()), 'stage', JSON.stringify($('#stage').getBoundingClientRect()), 'tools overflow', $('#tools').scrollWidth > $('#tools').clientWidth);
+  // Step numbers: select one and drag a corner grip out, then in (as with a rectangle).
+  key('KeyN'); drag(cv, [[400, 400], [400, 400]], 2, 'pen'); drag(cv, [[300, 300], [300, 300]], 2, 'pen');
+  const st = () => shapes().filter((x) => x.kind === 'step').at(-1);
+  const r0 = st().style.width;
+  key('KeyQ', { ctrlKey: true }); drag(cv, [[300, 300], [300, 300]], 2, 'pen');
+  const g = window.__zx.grips(); console.log('SMOKE step selected', window.__zx.selected()?.kind, 'grips', g.corners.length, JSON.stringify(g.corners[2]));
+  drag(cv, [[g.corners[2].x, g.corners[2].y], [g.corners[2].x + 30, g.corners[2].y + 30], [g.corners[2].x + 60, g.corners[2].y + 60]], 2, 'pen');
+  const r1 = st().style.width;
+  const g2 = window.__zx.grips();
+  drag(cv, [[g2.corners[2].x, g2.corners[2].y], [g2.corners[2].x - 40, g2.corners[2].y - 40], [g2.corners[2].x - 80, g2.corners[2].y - 80]], 2, 'pen');
+  const w0 = st().style.width;
+  $('[data-act="bigger"]').click(); $('[data-act="bigger"]').click(); const w1 = st().style.width;
+  $('[data-act="smaller"]').click(); const w2 = st().style.width;
+  key('Minus'); key('Equal', { shiftKey: true }); key('Equal');
+  console.log('SMOKE buttons', w0, '-> ++', w1, '-> -', w2, '-> keys', st().style.width, 'bar shows +', !$('[data-act="bigger"]').hidden);
+  // Moving it by dragging the number itself (not a grip).
+  const c0 = st().center, at = window.__zx.grips(); const mx = (at.corners[0].x + at.corners[2].x) / 2, my = (at.corners[0].y + at.corners[2].y) / 2;
+  drag(cv, [[mx, my], [mx + 40, my], [mx + 80, my]], 2, 'pen');
+  console.log('SMOKE moved step', JSON.stringify(c0), '->', JSON.stringify(st().center), 'width same', st().style.width);
+  console.log('SMOKE step width', r0, '-> bigger', r1, '-> smaller', st().style.width, 'selected', window.__zx.selected()?.kind);
   if (!location.search.includes('keep')) { key('Escape'); await wait(50); }
 }
 if (location.search.includes('tablet')) { await ipadSmoke(); console.log('SMOKE done'); }

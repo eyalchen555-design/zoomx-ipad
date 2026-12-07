@@ -85,3 +85,28 @@ test('selectShape picks a shape on the picture only', () => {
   c.selectShape(a); assert.equal(c.selected, a);
   c.deselect(); c.selectShape({ ...a }); assert.equal(c.selected, null);
 });
+
+test('a step number grows and shrinks by a step, and stops at its smallest circle', async () => {
+  const { scaled } = await import('../src/edit.js');
+  const n = shape('step', { color: PALETTE[0], width: 10 }, { center: P(100, 100), number: 1 });
+  const big = scaled(n, 1.2);
+  close(big.style.width, 12); near(big.center, P(100, 100));
+  close(scaled(n, 1 / 1.2).style.width, 10 / 1.2);
+  // Width 4 draws the smallest circle (radius 14): smaller changes nothing.
+  assert.equal(scaled(shape('step', { color: PALETTE[0], width: 4 }, { center: P(0, 0), number: 1 }), 1 / 1.2), null);
+  assert.equal(scaled(shape('line', s, { a: P(0, 0), b: P(10, 10) }), 1.2), null);
+});
+test('scaleSelected is one undo step and keeps the selection', () => {
+  const c = ctl(), n = shape('step', s, { center: P(100, 100), number: 1 });
+  c.doc.add(n); c.tool = 'select'; c.down(P(100, 100)); c.up(P(100, 100));
+  assert.equal(c.selected, n);
+  assert.ok(c.scaleSelected(1.2));
+  assert.equal(c.doc.shapes[0], c.selected); close(c.selected.style.width, 7.2);
+  c.doc.undo(); assert.equal(c.doc.shapes[0], n);
+});
+test('a small shape gets a frame big enough that its grips stand clear', () => {
+  const n = shape('step', s, { center: P(100, 100), number: 1 });
+  const g = grips(n, 1080, 1);
+  assert.ok(g.shown.w >= 72 && g.shown.h >= 72);
+  near(g.shown.c, P(100, 100));
+});

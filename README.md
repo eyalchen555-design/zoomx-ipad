@@ -2,7 +2,7 @@
 
 Mark up a screenshot, a photo, a PDF or a whiteboard on the iPad and send it on. Developed by Eyal Chen / פותח על ידי אייל חן.
 
-גרסה: **iPad 1.0** (נבנתה מ־ZoomX לאייפון 1.4, עם תוספות לאייפד). תיקייה: `C:\PROJECTS\ZoomX-iPad`.
+גרסה: **iPad 1.1** (נבנתה מ־ZoomX לאייפון 1.4, עם תוספות לאייפד). תיקייה: `C:\PROJECTS\ZoomX-iPad`.
 
 ## מה אפשר ומה אי אפשר באייפד
 אפל לא מרשה לשום אפליקציה באייפד לצייר מעל אפליקציות אחרות. לכן ZoomX באייפד לא "צף" מעל המסך כמו במחשב:
@@ -30,6 +30,11 @@ Mark up a screenshot, a photo, a PDF or a whiteboard on the iPad and send it on.
 מה שיש במחשב ואין באייפד: ציור מעל אפליקציות אחרות, הגדלה (Zoom) של המסך החי, סמן לייזר, זרקור, זכוכית מגדלת,
 חותמות, קו שבור (M) וקיצור גלובלי (Alt+S) – אלה דורשים גישה למסך שאפל לא נותנת, או שלא הועברו עדיין.
 
+## גרסאות
+- **1.1** (7.12.2026) – הגדלה והקטנה של צורה שנבחרה (למשל מספרים): כפתורי ＋ ו־－ בסרגל הבחירה, או המקשים + ו־-.
+  סביב צורה קטנה המסגרת רחבה יותר, כך שהידיות לא מסתירות אותה ואפשר לגרור את הצורה עצמה כדי להזיז אותה.
+- **1.0** (7.12.2026) – גרסה ראשונה לאייפד.
+
 ## iPad checklist
 1. Install from Safari (Add to Home Screen); the icon and the name "ZoomX" are right; it opens full screen.
 2. Start page: Whiteboard / Blackboard open a clean board the size of the screen; draw, Send → the PNG is the board.
@@ -41,7 +46,9 @@ Mark up a screenshot, a photo, a PDF or a whiteboard on the iPad and send it on.
 8. ⌘V with a screenshot on the clipboard opens it (asks first if something is drawn).
 9. Pencil: pressure, hover dot, palm does not draw; fingers pan/zoom after the Pencil touched once.
 10. All iPhone checks still hold: open picture / photo / PDF, text fonts, angled rectangle, grips, signature, send.
-11. Airplane mode: the app still opens and works. About shows "ZoomX לאייפד", version 1.0, and the credit.
+11. Airplane mode: the app still opens and works. About shows "ZoomX לאייפד", version 1.1, and the credit.
+12. Select a step number: ＋/－ make it bigger/smaller (and the + / - keys); its corner grips stand clear of it and resize it;
+    dragging the number itself moves it; Undo brings back the old size.
 
 ## Fonts and libraries
 Text fonts in `fonts/` (Varela Round, Secular One, Suez One, Amatic SC, Karantina) come from Google Fonts under the SIL

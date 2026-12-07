@@ -22,7 +22,7 @@ export const TOOL_HINTS = {
  * The action for a key press {code, key, ctrlKey, metaKey, altKey, shiftKey}, or null when ZoomX does not use it
  * (then the iPad handles it as usual). Actions: {type: 'tool', tool} | {type: 'color', index, marker} |
  * {type: 'undo'|'redo'|'clear'|'delete'|'escape'|'copy'|'send'|'open'|'bars'|'keys'|'prevPage'|'nextPage'} |
- * {type: 'width', by} | {type: 'board', kind: 'white'|'black'}.
+ * {type: 'width', by} | {type: 'scale', k} | {type: 'board', kind: 'white'|'black'}.
  */
 export function keyAction(e) {
   const ctrl = !!(e.ctrlKey || e.metaKey), alt = !!e.altKey, shift = !!e.shiftKey, code = e.code || '';
@@ -49,6 +49,7 @@ export function keyAction(e) {
       case 'KeyE': return { type: 'tool', tool: 'eraser' };
       case 'KeyX': return { type: 'tool', tool: 'blur' };
       case 'Slash': return { type: 'keys' }; // "?"
+      case 'Equal': return { type: 'scale', k: 1.2 }; // "+"
       default: return null;
     }
   }
@@ -58,6 +59,8 @@ export function keyAction(e) {
     case 'KeyW': return { type: 'board', kind: 'white' };
     case 'KeyK': return { type: 'board', kind: 'black' };
     case 'KeyH': return { type: 'bars' };
+    case 'Equal': case 'NumpadAdd': return { type: 'scale', k: 1.2 };
+    case 'Minus': case 'NumpadSubtract': return { type: 'scale', k: 1 / 1.2 };
     case 'ArrowUp': return { type: 'width', by: 2 };
     case 'ArrowDown': return { type: 'width', by: -2 };
     case 'PageUp': return { type: 'prevPage' };
@@ -76,7 +79,7 @@ export const SHEET = [
     ['Ctrl+E / Shift+E', 'eraser']]],
   ['colorsTitle', [['R G B Y O P', 'keyColors'], ['Alt+W B P T N G', 'keyMoreColors'], ['Shift + ' + 'R…', 'keyMarkerColor'],
     ['↑ / ↓', 'width']]],
-  ['actions', [['Ctrl+Z', 'undo'], ['Ctrl+Y / Ctrl+Shift+Z', 'redo'], ['E', 'clear'], ['Delete', 'delete'],
+  ['actions', [['Ctrl+Z', 'undo'], ['Ctrl+Y / Ctrl+Shift+Z', 'redo'], ['E', 'clear'], ['Delete', 'delete'], ['+ / -', 'keyScale'],
     ['W / Ctrl+W', 'whiteboard'], ['K / Ctrl+K', 'blackboard'], ['H', 'hideBars'], ['Ctrl+C', 'copyPicture'],
     ['Ctrl+S', 'send'], ['Ctrl+O', 'open'], ['Page Up / Down', 'keyPages'], ['Esc', 'back'], ['F2 / ?', 'shortcuts']]],
 ];
